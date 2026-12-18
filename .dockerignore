@@ -1,0 +1,12 @@
+.git
+.gitignore
+.gitattributes
+__pycache__
+*.py[cod]
+.venv
+venv
+.env
+.env.*
+*.md
+deploy.sh
+design-system
