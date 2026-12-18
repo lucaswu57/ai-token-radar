@@ -7,241 +7,166 @@
   <title>中国免费 Token AI 创业大赛雷达</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     /* =========================================================================
-       UI/UX Pro Max — AI-Native UI Design System Tokens (Light & Dark Modes)
+       Vercel Geist Design System (VoltAgent/awesome-design-md — DESIGN.md)
+       Weight ceiling: 600 | Base unit: 4px | Stacked elevation + 1px hairlines
        ========================================================================= */
     :root {
-      --color-primary: #7C3AED;
-      --color-primary-hover: #6D28D9;
-      --color-primary-soft: #F3E8FF;
-      --color-on-primary: #FFFFFF;
+      --primary: #171717;
+      --primary-hover: #333333;
+      --on-primary: #ffffff;
+      --ink: #171717;
+      --body: #4d4d4d;
+      --mute: #666666;
+      --hairline: #ebebeb;
+      --hairline-strong: #a1a1a1;
+      --canvas: #ffffff;
+      --canvas-soft: #fafafa;
+      --canvas-soft-2: #f5f5f5;
 
-      --color-secondary: #A78BFA;
-      --color-accent: #0891B2;
-      --color-accent-soft: #ECFEFF;
-      --color-accent-text: #0E7490;
+      --link: #0070f3;
+      --link-deep: #0761d1;
+      --link-bg-soft: #ebf5ff;
 
-      --color-success: #059669;
-      --color-success-soft: #ECFDF5;
-      --color-success-border: #A7F3D0;
+      --status-blue: #0070f3;
+      --status-blue-soft: #ebf5ff;
+      --status-teal: #067a6e;
+      --status-teal-soft: #e6f7f4;
+      --status-amber: #9a5200;
+      --status-amber-soft: #fff4db;
+      --error: #ee0000;
 
-      --color-warning: #B45309;
-      --color-warning-soft: #FFFBEB;
-      --color-warning-border: #FDE68A;
+      --gradient-develop-start: #007cf0;
+      --gradient-develop-end: #00dfd8;
+      --gradient-preview-start: #7928ca;
+      --gradient-preview-end: #ff0080;
+      --gradient-ship-start: #ff4d4d;
+      --gradient-ship-end: #f9cb28;
 
-      --color-background: #F9F7FD;
-      --color-foreground: #1E1B4B;
-      --color-card: #FFFFFF;
-      --color-card-subtle: #FAF9FE;
-      --color-muted: #ECEEF9;
-      --color-muted-foreground: #475569;
-      --color-border: #E2DCF5;
-      --color-border-strong: #CBD5E1;
-      --color-ring: #7C3AED;
-      --color-destructive: #DC2626;
+      --selection-bg: #171717;
+      --selection-fg: #f2f2f2;
 
-      --header-bg: rgba(255, 255, 255, 0.88);
-      --header-border: rgba(221, 214, 254, 0.85);
-      --scrim: rgba(15, 13, 35, 0.56);
+      --nav-bg: rgba(255, 255, 255, 0.84);
+      --scrim: rgba(0, 0, 0, 0.44);
+      --grid-draft: rgba(23, 23, 23, 0.045);
+      --mesh-opacity: 0.16;
 
-      --shadow-xs: 0 1px 2px rgba(30, 27, 75, 0.04);
-      --shadow-sm: 0 2px 8px rgba(30, 27, 75, 0.05);
-      --shadow-md: 0 10px 26px rgba(124, 58, 237, 0.09), 0 2px 8px rgba(30, 27, 75, 0.04);
-      --shadow-lg: 0 24px 56px rgba(15, 13, 35, 0.22);
+      /* Stacked Shadows + Inset Hairline (DESIGN.md Elevation Levels 1–5) */
+      --shadow-card: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 1px 1px rgba(0, 0, 0, 0.02), 0 2px 2px rgba(0, 0, 0, 0.04);
+      --shadow-card-hover: 0 0 0 1px rgba(0, 0, 0, 0.22), 0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 24px -6px rgba(0, 0, 0, 0.08);
+      --shadow-float: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.08);
+      --shadow-modal: 0 0 0 1px rgba(0, 0, 0, 0.09), 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 16px -4px rgba(0, 0, 0, 0.08), 0 24px 36px -8px rgba(0, 0, 0, 0.14);
 
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --radius-xl: 20px;
-      --radius-pill: 9999px;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-pill-sm: 64px;
+      --radius-pill: 100px;
+      --radius-full: 9999px;
 
-      --font-sans: "Inter", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-sans: "Geist", "Inter", "Noto Sans SC", system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-      --space-xs: 4px;
-      --space-sm: 8px;
-      --space-md: 16px;
-      --space-lg: 24px;
-      --space-xl: 32px;
-
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
       --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
-      --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+      --transition-base: 200ms cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="dark"] {
-      --color-primary: #8B5CF6;
-      --color-primary-hover: #7C3AED;
-      --color-primary-soft: rgba(139, 92, 246, 0.18);
-      --color-on-primary: #FFFFFF;
+      --primary: #ededed;
+      --primary-hover: #ffffff;
+      --on-primary: #0a0a0a;
+      --ink: #ededed;
+      --body: #a1a1a1;
+      --mute: #888888;
+      --hairline: #222222;
+      --hairline-strong: #484848;
+      --canvas: #0a0a0a;
+      --canvas-soft: #000000;
+      --canvas-soft-2: #121212;
 
-      --color-secondary: #C4B5FD;
-      --color-accent: #22D3EE;
-      --color-accent-soft: rgba(34, 211, 238, 0.14);
-      --color-accent-text: #67E8F9;
+      --link: #3291ff;
+      --link-deep: #52a8ff;
+      --link-bg-soft: rgba(0, 112, 243, 0.16);
 
-      --color-success: #34D399;
-      --color-success-soft: rgba(16, 185, 129, 0.15);
-      --color-success-border: rgba(52, 211, 153, 0.32);
+      --status-blue: #52a8ff;
+      --status-blue-soft: rgba(0, 112, 243, 0.16);
+      --status-teal: #50e3c2;
+      --status-teal-soft: rgba(80, 227, 194, 0.12);
+      --status-amber: #f5a623;
+      --status-amber-soft: rgba(245, 166, 35, 0.14);
+      --error: #ff6166;
 
-      --color-warning: #FBBF24;
-      --color-warning-soft: rgba(245, 158, 11, 0.13);
-      --color-warning-border: rgba(251, 191, 36, 0.30);
+      --selection-bg: #ededed;
+      --selection-fg: #0a0a0a;
 
-      --color-background: #0B0A14;
-      --color-foreground: #F4F3FF;
-      --color-card: #141224;
-      --color-card-subtle: #1A1730;
-      --color-muted: #1F1C36;
-      --color-muted-foreground: #A6B0C9;
-      --color-border: #2B2748;
-      --color-border-strong: #3E3866;
-      --color-ring: #A78BFA;
+      --nav-bg: rgba(0, 0, 0, 0.8);
+      --scrim: rgba(0, 0, 0, 0.72);
+      --grid-draft: rgba(255, 255, 255, 0.045);
+      --mesh-opacity: 0.22;
 
-      --header-bg: rgba(11, 10, 20, 0.86);
-      --header-border: rgba(43, 39, 72, 0.9);
-      --scrim: rgba(3, 2, 10, 0.74);
-
-      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
-      --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(139, 92, 246, 0.25);
-      --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 0 0 1px #222222, 0 2px 4px rgba(0, 0, 0, 0.4);
+      --shadow-card-hover: 0 0 0 1px #484848, 0 8px 24px -4px rgba(0, 0, 0, 0.7);
+      --shadow-float: 0 0 0 1px #2a2a2a, 0 10px 24px -4px rgba(0, 0, 0, 0.75);
+      --shadow-modal: 0 0 0 1px #2e2e2e, 0 12px 24px -4px rgba(0, 0, 0, 0.6), 0 32px 64px -12px rgba(0, 0, 0, 0.88);
     }
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    html { font-size: 16px; scroll-behavior: smooth; }
+    ::selection {
+      background: var(--selection-bg);
+      color: var(--selection-fg);
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--color-background);
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(124, 58, 237, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 4%, rgba(8, 145, 178, 0.07), transparent 34%);
-      color: var(--color-foreground);
-      line-height: 1.55;
+      font-feature-settings: "ss01", "ss02";
+      background-color: var(--canvas-soft);
+      color: var(--ink);
+      caret-color: var(--ink);
+      line-height: 1.5;
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
     }
 
-    [data-theme="dark"] body {
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(139, 92, 246, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 4%, rgba(34, 211, 238, 0.10), transparent 36%);
+    a {
+      color: inherit;
+      text-decoration: none;
+      text-underline-offset: 3px;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button { cursor: pointer; font-family: inherit; border: none; background: none; color: inherit; }
-    input { font-family: inherit; color: inherit; }
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      border: none;
+      background: none;
+      color: inherit;
+    }
 
-    /* Focus states (WCAG visible focus ring) */
+    input {
+      font-family: inherit;
+      color: inherit;
+    }
+
     a:focus-visible,
     button:focus-visible,
     input:focus-visible {
-      outline: 2px solid var(--color-ring);
-      outline-offset: 2px;
-    }
-
-    .container {
-      width: min(1240px, calc(100% - 32px));
-      margin-inline: auto;
-    }
-
-    /* =========================================================================
-       Sticky Glass Header
-       ========================================================================= */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--header-bg);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--header-border);
-      padding: 14px 0;
-    }
-
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .brand-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #7C3AED 0%, #0891B2 100%);
-      color: #FFFFFF;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
-    }
-
-    .brand-text { min-width: 0; }
-
-    .brand-title-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .brand-title {
-      font-size: 1.125rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.25;
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: var(--color-success-soft);
-      color: var(--color-success);
-      border: 1px solid var(--color-success-border);
-      white-space: nowrap;
-    }
-
-    .pulse-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--color-success);
-      box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
-      animation: pulse-ring 2.2s infinite;
-    }
-
-    @keyframes pulse-ring {
-      0% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.5); }
-      70% { box-shadow: 0 0 0 6px rgba(5, 150, 105, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0); }
-    }
-
-    .brand-sub {
-      font-size: 0.8125rem;
-      color: var(--color-muted-foreground);
-      margin-top: 2px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      outline: none;
+      box-shadow: 0 0 0 2px var(--canvas), 0 0 0 4px var(--ink);
     }
 
     .mono {
@@ -249,175 +174,380 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .shell-width {
+      width: min(1240px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    @media (max-width: 600px) {
+      .shell-width {
+        width: calc(100% - 24px);
+      }
     }
 
     /* =========================================================================
-       Buttons
+       Sticky 64px Geist Top Navigation (DESIGN.md nav-bar)
+       ========================================================================= */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      background: var(--nav-bg);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .prism-mark {
+      width: 26px;
+      height: 26px;
+      display: grid;
+      place-items: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-divider {
+      color: var(--hairline-strong);
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .nav-title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: var(--radius-full);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--body);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 720px) {
+      .status-chip,
+      .brand-divider {
+        display: none;
+      }
+    }
+
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--status-blue);
+      flex-shrink: 0;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* =========================================================================
+       Buttons (6px Geist UI Scale — DESIGN.md nav-cta & form-input vocabulary)
        ========================================================================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      min-height: 40px;
-      padding: 0 16px;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
       border-radius: var(--radius-sm);
       font-size: 0.875rem;
-      font-weight: 600;
-      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
       white-space: nowrap;
       user-select: none;
     }
 
-    .btn:active { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
 
     .btn-primary {
-      background: var(--color-primary);
-      color: var(--color-on-primary);
-      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
     }
 
     .btn-primary:hover:not(:disabled) {
-      background: var(--color-primary-hover);
-      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.32);
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
     .btn-secondary {
-      background: var(--color-card);
-      color: var(--color-foreground);
-      border: 1px solid var(--color-border);
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: var(--color-muted);
-      border-color: var(--color-border-strong);
-    }
-
-    .btn-ai {
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
-      border: 1px solid transparent;
-    }
-
-    [data-theme="dark"] .btn-ai {
-      color: #DDD6FE;
-      border-color: rgba(167, 139, 250, 0.25);
-    }
-
-    .btn-ai:hover:not(:disabled) {
-      background: var(--color-primary);
-      color: var(--color-on-primary);
+      background: var(--canvas-soft-2);
+      border-color: var(--hairline-strong);
     }
 
     .btn-icon {
-      width: 40px;
-      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
       padding: 0;
       border-radius: var(--radius-sm);
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      color: var(--color-muted-foreground);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      color: var(--body);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
     }
 
     .btn-icon:hover {
-      color: var(--color-foreground);
-      background: var(--color-muted);
+      color: var(--ink);
+      background: var(--canvas-soft-2);
+      border-color: var(--hairline-strong);
     }
 
-    .btn-sm {
-      min-height: 36px;
-      padding: 0 13px;
-      font-size: 0.8125rem;
+    @media (max-width: 600px) {
+      .btn, .btn-icon {
+        min-height: 38px;
+      }
+      .btn-icon {
+        width: 38px;
+      }
     }
 
     /* =========================================================================
-       Main Layout & KPI Strip
+       Structural Hairline Frame + Crosshair Intersections + Hero Mesh
        ========================================================================= */
-    main { padding: 24px 0 56px; }
-    .stack { display: flex; flex-direction: column; gap: 20px; }
+    .geist-frame {
+      border-left: 1px solid var(--hairline);
+      border-right: 1px solid var(--hairline);
+      background: var(--canvas);
+      position: relative;
+    }
 
-    .kpi-grid {
+    .crosshair {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .crosshair::before,
+    .crosshair::after {
+      content: "";
+      position: absolute;
+      background: var(--hairline-strong);
+    }
+
+    .crosshair::before {
+      left: 5px;
+      top: 0;
+      width: 1px;
+      height: 11px;
+    }
+
+    .crosshair::after {
+      top: 5px;
+      left: 0;
+      width: 11px;
+      height: 1px;
+    }
+
+    .ch-tl { top: -6px; left: -6px; }
+    .ch-tr { top: -6px; right: -6px; }
+    .ch-bl { bottom: -6px; left: -6px; }
+    .ch-br { bottom: -6px; right: -6px; }
+
+    /* Hero Band — Multi-color atmospheric mesh gradient at hero scale ONLY */
+    .hero-band {
+      position: relative;
+      overflow: hidden;
+      padding: 48px 32px 40px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--canvas);
+    }
+
+    @media (max-width: 640px) {
+      .hero-band {
+        padding: 32px 20px 28px;
+      }
+    }
+
+    .hero-mesh {
+      position: absolute;
+      inset: -40% -10% auto -10%;
+      height: 340px;
+      pointer-events: none;
+      opacity: var(--mesh-opacity);
+      filter: blur(56px);
+      background:
+        radial-gradient(ellipse 38% 70% at 18% 20%, var(--gradient-develop-start), transparent 72%),
+        radial-gradient(ellipse 32% 65% at 42% 10%, var(--gradient-develop-end), transparent 70%),
+        radial-gradient(ellipse 36% 70% at 66% 18%, var(--gradient-preview-end), transparent 72%),
+        radial-gradient(ellipse 34% 65% at 86% 24%, var(--gradient-ship-end), transparent 72%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      text-wrap: balance;
+    }
+
+    @media (max-width: 640px) {
+      .hero-title {
+        font-size: 1.75rem;
+        letter-spacing: -0.03em;
+      }
+    }
+
+    .hero-lead {
+      margin-top: 14px;
+      font-size: 1.0625rem;
+      font-weight: 400;
+      line-height: 1.65;
+      color: var(--body);
+      max-width: 64ch;
+    }
+
+    @media (max-width: 640px) {
+      .hero-lead {
+        font-size: 0.9375rem;
+      }
+    }
+
+    /* =========================================================================
+       Telemetry Ledger (1px Hairline Matrix — Replaces Generic KPI Boxes)
+       ========================================================================= */
+    .telemetry-band {
+      position: relative;
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
+      gap: 1px;
+      background: var(--hairline);
+      border-bottom: 1px solid var(--hairline);
     }
 
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) {
+      .telemetry-band {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
 
-    .kpi {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-xs);
+    @media (max-width: 480px) {
+      .telemetry-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .telemetry-cell {
+      background: var(--canvas);
+      padding: 20px 24px;
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      gap: 8px;
     }
 
-    .kpi:hover {
-      border-color: var(--color-secondary);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .kpi-label {
+    .telemetry-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
       font-size: 0.8125rem;
-      font-weight: 500;
-      color: var(--color-muted-foreground);
+      font-weight: 400;
+      color: var(--mute);
     }
 
-    .kpi-val {
+    .dot-indicator {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-ink { background: var(--ink); }
+    .dot-blue { background: var(--status-blue); }
+    .dot-teal { background: var(--status-teal); }
+
+    .telemetry-value {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 1.75rem;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-top: 6px;
-      color: var(--color-foreground);
+      font-size: 1.625rem;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      color: var(--ink);
     }
 
-    .kpi-val.val-success { color: var(--color-success); }
-    .kpi-val.val-warning { color: var(--color-warning); }
-    .kpi-val.val-ai {
-      font-family: var(--font-sans);
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--color-primary);
-      margin-top: 10px;
+    .telemetry-meta {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.35;
     }
 
-    .kpi-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-      background: var(--color-muted);
-      color: var(--color-primary);
+    .telemetry-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--mute);
     }
-
-    .kpi-icon.ic-success { background: var(--color-success-soft); color: var(--color-success); }
-    .kpi-icon.ic-warning { background: var(--color-warning-soft); color: var(--color-warning); }
-    .kpi-icon.ic-accent { background: var(--color-accent-soft); color: var(--color-accent-text); }
 
     /* =========================================================================
-       Filter & Search Toolbar
+       Filter & Search Toolbar (tab-ghost 64px pills + 6px Geist search input)
        ========================================================================= */
-    .filter-bar {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
-      padding: 14px 16px;
-      box-shadow: var(--shadow-xs);
+    .toolbar-band {
+      padding: 16px 24px;
+      background: var(--canvas-soft);
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -425,79 +555,102 @@
       gap: 12px;
     }
 
+    @media (max-width: 640px) {
+      .toolbar-band {
+        padding: 14px 16px;
+      }
+    }
+
     .tabs {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
     .tab {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      min-height: 38px;
+      gap: 6px;
+      height: 34px;
       padding: 0 14px;
-      border-radius: var(--radius-pill);
+      border-radius: var(--radius-pill-sm);
       font-size: 0.875rem;
-      font-weight: 600;
-      background: var(--color-muted);
-      color: var(--color-muted-foreground);
-      transition: background-color var(--transition-fast), color var(--transition-fast);
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      background: transparent;
+      color: var(--body);
+      border: 1px solid transparent;
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
     }
 
-    .tab:hover { color: var(--color-foreground); }
+    .tab:hover {
+      color: var(--ink);
+      background: var(--canvas);
+      border-color: var(--hairline);
+    }
 
     .tab.active {
-      background: var(--color-primary);
-      color: var(--color-on-primary);
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 500;
     }
 
     .tab-count {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
       font-size: 0.75rem;
-      padding: 1px 7px;
-      border-radius: var(--radius-pill);
-      background: rgba(15, 23, 42, 0.08);
-      color: inherit;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--canvas-soft-2);
+      color: var(--mute);
     }
 
     .tab.active .tab-count {
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(128, 128, 128, 0.26);
+      color: var(--on-primary);
     }
 
-    .filter-right {
+    .filter-controls {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      flex: 1;
-      justify-content: flex-end;
-      min-width: 240px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 720px) {
+      .filter-controls {
+        width: 100%;
+        margin-left: 0;
+      }
     }
 
     .toggle-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      min-height: 38px;
+      height: 36px;
       padding: 0 12px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--color-border);
-      background: var(--color-card);
+      border-radius: var(--radius-pill-sm);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
       font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--color-muted-foreground);
-      transition: all var(--transition-fast);
+      font-weight: 500;
+      color: var(--body);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
     }
 
-    .toggle-pill:hover { border-color: var(--color-secondary); color: var(--color-foreground); }
+    .toggle-pill:hover {
+      border-color: var(--hairline-strong);
+      color: var(--ink);
+    }
 
     .toggle-pill[aria-pressed="true"] {
-      background: var(--color-warning-soft);
-      border-color: var(--color-warning-border);
-      color: var(--color-warning);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
     }
 
     .search-wrap {
@@ -506,38 +659,71 @@
       max-width: 100%;
     }
 
-    @media (max-width: 640px) {
-      .filter-right { justify-content: stretch; }
-      .search-wrap { width: 100%; }
+    @media (max-width: 720px) {
+      .search-wrap {
+        flex: 1;
+        min-width: 190px;
+      }
     }
 
     .search-icon {
       position: absolute;
-      left: 12px;
+      left: 11px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--color-muted-foreground);
+      color: var(--mute);
       pointer-events: none;
     }
 
     .search {
       width: 100%;
-      min-height: 40px;
-      padding: 8px 34px 8px 36px;
+      height: 36px;
+      padding: 0 34px 0 34px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--color-border);
-      background: var(--color-card-subtle);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
       font-size: 0.875rem;
-      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+      letter-spacing: -0.01em;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
-    .search::placeholder { color: var(--color-muted-foreground); }
+    .search::placeholder {
+      color: var(--mute);
+    }
 
     .search:focus {
-      background: var(--color-card);
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
       outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.14);
+    }
+
+    /* Hide native WebKit clear X so custom button owns the right slot */
+    .search::-webkit-search-cancel-button {
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 20px;
+      min-width: 20px;
+      padding: 0 5px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--hairline);
+      background: var(--canvas-soft);
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--mute);
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .search-kbd.hide {
+      display: none;
     }
 
     .search-clear {
@@ -545,128 +731,198 @@
       right: 6px;
       top: 50%;
       transform: translateY(-50%);
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-xs);
       display: none;
       place-items: center;
-      color: var(--color-muted-foreground);
+      color: var(--mute);
     }
 
-    .search-clear.show { display: grid; }
-    .search-clear:hover { background: var(--color-muted); color: var(--color-foreground); }
+    .search-clear.show {
+      display: grid;
+    }
+
+    .search-clear:hover {
+      background: var(--canvas-soft-2);
+      color: var(--ink);
+    }
 
     /* =========================================================================
-       Cards Grid & Card Architecture
+       Directory Grid & Vercel Template Cards (Zero Nested Sub-Cards)
        ========================================================================= */
+    .directory-band {
+      padding: 28px 24px 40px;
+      background: var(--canvas-soft);
+    }
+
+    @media (max-width: 640px) {
+      .directory-band {
+        padding: 20px 16px 32px;
+      }
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
     }
 
-    @media (max-width: 1040px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 660px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 1024px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
     .card {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--shadow-xs);
-      transition: border-color var(--transition-base), box-shadow var(--transition-base), transform var(--transition-base);
+      transition: box-shadow var(--transition-base), transform var(--transition-base);
     }
 
     .card:hover {
-      border-color: var(--color-secondary);
-      box-shadow: var(--shadow-md);
-      transform: translateY(-2px);
+      box-shadow: var(--shadow-card-hover);
+      transform: translateY(-1px);
     }
 
-    .card-cover {
+    /* 16:9 Architectural Blueprint / Preview Cap */
+    .card-media {
       position: relative;
       width: 100%;
-      height: 162px;
+      height: 146px;
       overflow: hidden;
+      background-color: var(--canvas-soft);
+      background-image:
+        linear-gradient(to right, var(--grid-draft) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-draft) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border-bottom: 1px solid var(--hairline);
       display: flex;
-      align-items: flex-end;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 12px 14px;
-      background: linear-gradient(135deg, #2E1065 0%, #5B21B6 55%, #7C3AED 100%);
     }
 
-    .card-cover::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      opacity: 0.22;
-      background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1px, transparent 1px);
-      background-size: 16px 16px;
-      pointer-events: none;
+    .media-blueprint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: relative;
+      z-index: 1;
     }
 
-    .card-cover.cat-recurring {
-      background: linear-gradient(135deg, #083344 0%, #0E7490 58%, #0891B2 100%);
+    .media-domain {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--mute);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-xs);
+      padding: 2px 7px;
+      max-width: 72%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
-    .card-cover.cat-opc_quota {
-      background: linear-gradient(135deg, #022C22 0%, #047857 58%, #059669 100%);
+    .media-cat-code {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--mute);
+      letter-spacing: 0.02em;
     }
 
-    .card-cover img {
+    .card-media img {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+      z-index: 2;
+      opacity: 0;
+      transition: opacity 180ms ease, transform 260ms var(--ease-out);
     }
 
-    .card:hover .card-cover img { transform: scale(1.03); }
+    .card-media img.loaded {
+      opacity: 1;
+    }
 
-    .cover-overlay {
+    .card:hover .card-media img.loaded {
+      transform: scale(1.02);
+    }
+
+    .media-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 13, 35, 0.14) 0%, rgba(15, 13, 35, 0.78) 100%);
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0.56) 100%);
+      opacity: 0;
+      transition: opacity 180ms ease;
       pointer-events: none;
+    }
+
+    .card-media.has-photo .media-scrim {
+      opacity: 1;
     }
 
     .cover-badges {
       position: relative;
-      z-index: 2;
+      z-index: 4;
       display: flex;
       gap: 6px;
       flex-wrap: wrap;
+      margin-top: auto;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: var(--radius-full);
       font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 10px;
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.94);
-      color: #1E1B4B;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+      font-weight: 500;
+      background: var(--canvas);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
       white-space: nowrap;
     }
 
     .badge-low {
-      background: #FEF3C7;
-      color: #92400E;
+      background: var(--status-teal-soft);
+      color: var(--status-teal);
+      border-color: transparent;
     }
 
     .badge-med {
-      background: #E0F2FE;
-      color: #075985;
+      background: var(--status-blue-soft);
+      color: var(--status-blue);
+      border-color: transparent;
     }
 
-    .card-content {
-      padding: 16px 18px;
+    .badge-status-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    /* Card Content — Clean Hairline Rows, Zero Nested Boxes */
+    .card-body {
+      padding: 16px 18px 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -675,9 +931,10 @@
 
     .card-title {
       font-size: 1rem;
-      font-weight: 700;
+      font-weight: 600;
       line-height: 1.4;
-      color: var(--color-foreground);
+      letter-spacing: -0.02em;
+      color: var(--ink);
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -685,45 +942,46 @@
     }
 
     .card-org {
+      margin-top: 4px;
       font-size: 0.8125rem;
-      color: var(--color-muted-foreground);
-      margin-top: 3px;
+      color: var(--mute);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .spec-row {
+      padding-top: 11px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+    }
+
+    .spec-key {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      color: var(--mute);
+      margin-bottom: 3px;
       display: flex;
       align-items: center;
       gap: 5px;
     }
 
-    .info-box {
-      border-radius: var(--radius-md);
-      padding: 10px 12px;
-      font-size: 0.8125rem;
-      line-height: 1.5;
+    .spec-val-strong {
+      color: var(--ink);
+      font-weight: 500;
     }
 
-    .box-prize {
-      background: var(--color-warning-soft);
-      border: 1px solid var(--color-warning-border);
-      color: var(--color-foreground);
+    .spec-val-body {
+      color: var(--body);
     }
 
-    .box-title {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-
-    .box-prize .box-title { color: var(--color-warning); }
-
-    .box-entry {
-      background: var(--color-card-subtle);
-      border: 1px solid var(--color-border);
-      color: var(--color-muted-foreground);
-    }
-
-    .box-entry .box-title { color: var(--color-foreground); }
 
     .clamp-3 {
       display: -webkit-box;
@@ -732,14 +990,16 @@
       overflow: hidden;
     }
 
-    .meta {
+    .card-meta {
       margin-top: auto;
-      padding-top: 4px;
-      font-size: 0.8125rem;
-      color: var(--color-muted-foreground);
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      font-size: 0.75rem;
+      color: var(--mute);
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -747,76 +1007,142 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      min-width: 0;
     }
 
     .card-foot {
       padding: 12px 18px;
-      border-top: 1px solid var(--color-border);
-      background: var(--color-card-subtle);
+      border-top: 1px solid var(--hairline);
+      background: var(--canvas-soft);
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .card-foot .btn { flex: 1; }
+    .card-foot .btn {
+      flex: 1;
+      height: 34px;
+      font-size: 0.8125rem;
+    }
 
     /* =========================================================================
-       Skeleton Loading Cards (Zero CLS)
+       Footer Band
+       ========================================================================= */
+    .footer-band {
+      padding: 20px 24px;
+      border-top: 1px solid var(--hairline);
+      background: var(--canvas);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--mute);
+    }
+
+    .footer-link {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .footer-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================================
+       Skeleton Loading Cards & Empty State
        ========================================================================= */
     .skeleton-card {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-lg);
+      background: var(--canvas);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
-      height: 410px;
+      height: 396px;
       display: flex;
       flex-direction: column;
     }
 
-    .sk-cover { height: 162px; background: var(--color-muted); }
-    .sk-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .sk-line { height: 14px; border-radius: 6px; background: var(--color-muted); }
-    .sk-box { height: 64px; border-radius: 10px; background: var(--color-muted); }
+    .sk-cover {
+      height: 146px;
+      background: var(--canvas-soft-2);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .sk-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .sk-line {
+      height: 13px;
+      border-radius: var(--radius-xs);
+      background: var(--canvas-soft-2);
+    }
+
+    .sk-block {
+      height: 52px;
+      border-radius: var(--radius-sm);
+      background: var(--canvas-soft-2);
+    }
+
     .shimmer {
       position: relative;
       overflow: hidden;
     }
+
     .shimmer::after {
       content: "";
       position: absolute;
       inset: 0;
       transform: translateX(-100%);
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.12), transparent);
       animation: shimmer 1.4s infinite;
     }
-    [data-theme="dark"] .shimmer::after {
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
-    }
-    @keyframes shimmer { 100% { transform: translateX(100%); } }
 
-    /* Empty State */
+    @keyframes shimmer {
+      100% { transform: translateX(100%); }
+    }
+
     .empty-state {
       grid-column: 1 / -1;
-      background: var(--color-card);
-      border: 1px dashed var(--color-border-strong);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
       border-radius: var(--radius-lg);
-      padding: 48px 24px;
+      padding: 56px 24px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .empty-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--hairline);
+      background: var(--canvas-soft);
+      color: var(--mute);
       display: grid;
       place-items: center;
+      margin-bottom: 4px;
+    }
+
+    .empty-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .empty-desc {
+      font-size: 0.875rem;
+      color: var(--mute);
+      max-width: 46ch;
     }
 
     /* =========================================================================
@@ -827,42 +1153,45 @@
       inset: 0;
       z-index: 60;
       background: var(--scrim);
-      backdrop-filter: blur(4px);
+      backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
     }
 
-    .loading-overlay.show { display: flex; }
+    .loading-overlay.show {
+      display: flex;
+    }
 
     .loading-card {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
-      padding: 28px 34px;
-      box-shadow: var(--shadow-lg);
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
+      padding: 28px 32px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 12px;
-      min-width: 260px;
+      min-width: 268px;
       text-align: center;
     }
 
     .spinner {
-      width: 36px;
-      height: 36px;
-      border: 3.5px solid var(--color-muted);
-      border-top-color: var(--color-primary);
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--hairline);
+      border-top-color: var(--ink);
       border-radius: 50%;
-      animation: spin 0.75s linear infinite;
+      animation: spin 0.7s linear infinite;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
 
     /* =========================================================================
-       Detail + AI-Native Chat Modal
+       Detail + Geist AI SDK Chat Modal (DESIGN.md Level 5 Modal)
        ========================================================================= */
     .modal-bg {
       position: fixed;
@@ -876,126 +1205,135 @@
       padding: 16px;
     }
 
-    .modal-bg.show { display: flex; }
+    .modal-bg.show {
+      display: flex;
+    }
 
     .modal {
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-xl);
+      background: var(--canvas);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-modal);
       max-width: 840px;
       width: 100%;
-      max-height: 92vh;
+      max-height: 90vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: var(--shadow-lg);
-      animation: modal-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+      animation: modal-enter 180ms var(--ease-out);
     }
 
-    @keyframes modal-in {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+    @keyframes modal-enter {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-head {
-      padding: 18px 22px;
-      border-bottom: 1px solid var(--color-border);
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
-      background: var(--color-card-subtle);
+      gap: 16px;
+      background: var(--canvas);
     }
 
     .modal-badges {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
 
-    .modal-badge-status {
-      background: var(--color-primary-soft);
-      color: var(--color-primary);
-      box-shadow: none;
-    }
-
-    [data-theme="dark"] .modal-badge-status { color: #DDD6FE; }
-
     .modal-title {
-      font-size: 1.125rem;
-      font-weight: 700;
+      font-size: 1.1875rem;
+      font-weight: 600;
       line-height: 1.35;
-      color: var(--color-foreground);
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
 
     .modal-org {
       font-size: 0.8125rem;
-      color: var(--color-muted-foreground);
-      margin-top: 3px;
+      color: var(--mute);
+      margin-top: 4px;
     }
 
     .modal-body {
-      padding: 20px 22px;
+      padding: 0;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--hairline-strong) transparent;
     }
 
-    .detail-grid {
+    /* Hairline Spec Matrix inside Modal (Zero Nested Colored Boxes) */
+    .detail-matrix {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 1px;
+      background: var(--hairline);
+      border-bottom: 1px solid var(--hairline);
       font-size: 0.875rem;
     }
 
-    @media (max-width: 600px) { .detail-grid { grid-template-columns: 1fr; } }
-
-    .detail-cell {
-      background: var(--color-card-subtle);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+    @media (max-width: 600px) {
+      .detail-matrix {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .detail-cell.full { grid-column: 1 / -1; }
+    .detail-cell {
+      background: var(--canvas);
+      padding: 16px 24px;
+    }
 
-    .detail-cell.highlight {
-      background: var(--color-warning-soft);
-      border-color: var(--color-warning-border);
+    .detail-cell.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-cell.soft {
+      background: var(--canvas-soft);
     }
 
     .detail-label {
+      font-family: var(--font-mono);
       font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--color-muted-foreground);
-      margin-bottom: 4px;
+      color: var(--mute);
+      margin-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .detail-cell.highlight .detail-label { color: var(--color-warning); }
+    .detail-primary-text {
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
 
-    /* AI-Native Conversational Panel */
-    .chat-panel {
-      border: 1px solid var(--color-border);
-      background: var(--color-card-subtle);
-      border-radius: var(--radius-lg);
+    .detail-sub-text {
+      font-size: 0.8125rem;
+      color: var(--body);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    /* Geist AI Advisor Section */
+    .chat-section {
+      background: var(--canvas-soft);
       display: flex;
       flex-direction: column;
-      overflow: hidden;
     }
 
     .chat-head {
-      padding: 12px 16px;
-      background: var(--color-primary-soft);
-      border-bottom: 1px solid var(--color-border);
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--hairline);
+      background: var(--canvas);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -1004,25 +1342,39 @@
       align-items: center;
       gap: 8px;
       font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--color-primary);
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
     }
 
-    [data-theme="dark"] .chat-head-title { color: #DDD6FE; }
+    .engine-tag {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      font-weight: 400;
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--hairline);
+      background: var(--canvas-soft);
+      color: var(--mute);
+    }
 
     .chat-head-link {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       font-size: 0.8125rem;
-      font-weight: 600;
-      color: var(--color-accent-text);
+      font-weight: 500;
+      color: var(--link);
     }
 
-    .chat-head-link:hover { text-decoration: underline; }
+    .chat-head-link:hover {
+      color: var(--link-deep);
+      text-decoration: underline;
+    }
 
     .chat-chips {
-      padding: 12px 16px 4px;
+      padding: 10px 24px 12px;
+      border-bottom: 1px solid var(--hairline);
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
@@ -1030,132 +1382,162 @@
 
     .chip {
       font-size: 0.8125rem;
-      font-weight: 500;
-      padding: 6px 12px;
+      font-weight: 400;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      color: var(--color-primary);
-      transition: all var(--transition-fast);
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      color: var(--body);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
     }
 
-    [data-theme="dark"] .chip { color: #DDD6FE; }
-
     .chip:hover {
-      background: var(--color-primary);
-      border-color: var(--color-primary);
-      color: var(--color-on-primary);
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
     }
 
     .chat-messages {
-      padding: 14px 16px;
-      max-height: 260px;
+      padding: 14px 24px;
+      max-height: 250px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
       gap: 12px;
       font-size: 0.875rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--hairline-strong) transparent;
     }
 
     .msg {
       padding: 10px 14px;
-      border-radius: 14px;
-      max-width: 88%;
-      white-space: pre-wrap;
-      line-height: 1.6;
+      border-radius: var(--radius-md);
+      max-width: 90%;
+      line-height: 1.65;
       word-break: break-word;
+    }
+
+    .msg strong {
+      font-weight: 600;
+    }
+
+    .msg code {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      padding: 1px 5px;
+      border-radius: var(--radius-xs);
+      background: var(--canvas-soft-2);
+      border: 1px solid var(--hairline);
+    }
+
+    .msg a {
+      color: var(--link);
+      text-decoration: underline;
     }
 
     .msg-user {
       align-self: flex-end;
-      background: var(--color-primary);
-      color: var(--color-on-primary);
-      border-bottom-right-radius: 4px;
+      background: var(--primary);
+      color: var(--on-primary);
+      white-space: pre-wrap;
     }
 
     .msg-ai {
       align-self: flex-start;
-      background: var(--color-card);
-      border: 1px solid var(--color-border);
-      color: var(--color-foreground);
-      border-bottom-left-radius: 4px;
+      background: var(--canvas);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
     }
 
-    /* AI-Native 3-dot pulse typing indicator */
     .typing-dots {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 2px 0;
+      gap: 4px;
     }
 
     .typing-dots span {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: var(--color-primary);
-      animation: typing-bounce 1.2s infinite ease-in-out;
+      background: var(--ink);
+      animation: typing-pulse 1.2s infinite ease-in-out;
     }
 
     .typing-dots span:nth-child(2) { animation-delay: 0.16s; }
     .typing-dots span:nth-child(3) { animation-delay: 0.32s; }
 
-    @keyframes typing-bounce {
-      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+    @keyframes typing-pulse {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.3; }
       40% { transform: scale(1); opacity: 1; }
     }
 
     .chat-form {
       display: flex;
-      gap: 10px;
-      padding: 12px 16px;
-      border-top: 1px solid var(--color-border);
-      background: var(--color-card);
+      gap: 8px;
+      padding: 12px 24px 16px;
+      border-top: 1px solid var(--hairline);
+      background: var(--canvas);
     }
 
     .chat-input {
       flex: 1;
-      min-height: 40px;
-      padding: 8px 14px;
+      height: 38px;
+      padding: 0 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--color-border);
-      background: var(--color-card-subtle);
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
       font-size: 0.875rem;
       transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
     }
 
+    .chat-input::placeholder {
+      color: var(--mute);
+    }
+
     .chat-input:focus {
-      background: var(--color-card);
-      border-color: var(--color-primary);
-      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
       outline: none;
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(128, 128, 128, 0.14);
+    }
+
+    @media (max-width: 600px) {
+      .modal-head,
+      .detail-cell,
+      .chat-head,
+      .chat-chips,
+      .chat-messages,
+      .chat-form {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
     }
 
     /* =========================================================================
-       Toast Notification
+       Toast Notification (DESIGN.md ex-toast Level 4 Float Stack)
        ========================================================================= */
     .toast {
       position: fixed;
       right: 20px;
       bottom: 20px;
       z-index: 70;
-      background: #1E1B4B;
-      color: #FFFFFF;
-      border: 1px solid rgba(167, 139, 250, 0.35);
-      padding: 12px 18px;
+      background: var(--canvas);
+      color: var(--ink);
       border-radius: var(--radius-md);
+      box-shadow: var(--shadow-float);
+      padding: 11px 16px;
       font-size: 0.875rem;
       font-weight: 500;
-      box-shadow: var(--shadow-lg);
       display: none;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .toast.show { display: flex; }
+    .toast.show {
+      display: flex;
+    }
 
     /* =========================================================================
-       Reduced Motion Accessibility
+       Reduced Motion
        ========================================================================= */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -1164,90 +1546,95 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .card:hover { transform: none; }
-      .card:hover .card-cover img { transform: none; }
+      .card:hover,
+      .card:hover .card-media img.loaded {
+        transform: none;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="header">
-    <div class="container header-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>
+  <!-- Sticky 64px Geist Navigation -->
+  <header class="nav-bar">
+    <div class="shell-width nav-inner">
+      <div class="nav-brand">
+        <div class="prism-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.5L22.5 20.5H1.5L12 2.5Z"/>
+          </svg>
         </div>
-        <div class="brand-text">
-          <div class="brand-title-row">
-            <h1 class="brand-title">中国免费 Token AI 创业大赛雷达</h1>
-            <span class="live-pill">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              每日自动更新
-            </span>
-          </div>
-          <div class="brand-sub">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            <span>最近更新：<span id="updated-at" class="mono">同步中...</span></span>
-          </div>
-        </div>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="nav-title">AI Token Radar</span>
+        <span class="status-chip">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>每日 10:05 自动同步</span>
+        </span>
       </div>
 
-      <div class="header-actions">
-        <button id="btn-theme" type="button" class="btn btn-icon" aria-label="切换深色或浅色主题" title="切换深色 / 浅色模式">
-          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <div class="nav-actions">
+        <button id="btn-theme" type="button" class="btn-icon" aria-label="切换深色或浅色主题" title="切换深色 / 浅色模式">
+          <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
         <button id="btn-refresh" type="button" class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
-          <span>刷新</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>同步最新数据</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="container stack">
-      <!-- KPI Overview Strip -->
-      <section class="kpi-grid" aria-label="赛事数据概览">
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">收录赛事与平台</div>
-            <div id="k-total" class="kpi-val">—</div>
-          </div>
-          <div class="kpi-icon" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-          </div>
+  <!-- Main Vercel Structural Grid Frame -->
+  <main class="shell-width">
+    <div class="geist-frame">
+      <!-- Hero Band (Mesh Gradient at Hero Scale Only, No Eyebrow Kicker) -->
+      <section class="hero-band">
+        <span class="crosshair ch-bl" aria-hidden="true"></span>
+        <span class="crosshair ch-br" aria-hidden="true"></span>
+        <div class="hero-mesh" aria-hidden="true"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">中国免费 Token AI 创业大赛雷达。</h1>
+          <p class="hero-lead">持续追踪国内面向个人开发者与早期团队的黑客松、OPC 算力补贴及常驻大模型免费 API 额度通道，点击任意赛事即可联网唤起实时官网 AI 问答顾问。</p>
         </div>
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">正在报名 / 开放领取</div>
-            <div id="k-active" class="kpi-val val-success">—</div>
+      </section>
+
+      <!-- 4-Cell Hairline Telemetry Matrix -->
+      <section class="telemetry-band" aria-label="赛事数据概览">
+        <div class="telemetry-cell">
+          <div class="telemetry-label">
+            <span class="dot-indicator dot-ink" aria-hidden="true"></span>
+            <span>收录赛事与平台</span>
           </div>
-          <div class="kpi-icon ic-success" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
+          <div id="k-total" class="telemetry-value">—</div>
         </div>
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">极低门槛（免企业认证）</div>
-            <div id="k-low" class="kpi-val val-warning">—</div>
+        <div class="telemetry-cell">
+          <div class="telemetry-label">
+            <span class="dot-indicator dot-blue" aria-hidden="true"></span>
+            <span>正在报名 / 开放领取</span>
           </div>
-          <div class="kpi-icon ic-warning" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-          </div>
+          <div id="k-active" class="telemetry-value">—</div>
         </div>
-        <div class="kpi">
-          <div>
-            <div class="kpi-label">活动详情 AI 助手</div>
-            <div class="kpi-val val-ai">联网实时解答细则</div>
+        <div class="telemetry-cell">
+          <div class="telemetry-label">
+            <span class="dot-indicator dot-teal" aria-hidden="true"></span>
+            <span>极低门槛（免企业认证）</span>
           </div>
-          <div class="kpi-icon ic-accent" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+          <div id="k-low" class="telemetry-value">—</div>
+        </div>
+        <div class="telemetry-cell">
+          <div class="telemetry-label">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span>最近同步 (UTC+8)</span>
+          </div>
+          <div>
+            <div id="updated-at" class="telemetry-meta">同步中...</div>
+            <div class="telemetry-sub">Vertex AI · 官网实时抓取</div>
           </div>
         </div>
       </section>
 
-      <!-- Filter & Search Bar -->
-      <section class="filter-bar" aria-label="筛选与搜索">
+      <!-- Filter Pills & Search Toolbar -->
+      <section class="toolbar-band" aria-label="筛选与搜索">
         <div class="tabs" id="tabs" role="tablist" aria-label="赛事分类">
           <button type="button" class="tab active" role="tab" aria-selected="true" data-cat="all">
             <span>全部赛事</span><span class="tab-count" id="c-all">0</span>
@@ -1263,24 +1650,33 @@
           </button>
         </div>
 
-        <div class="filter-right">
+        <div class="filter-controls">
           <button type="button" id="btn-low-only" class="toggle-pill" aria-pressed="false">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             <span>仅看极低门槛</span>
           </button>
 
           <div class="search-wrap">
-            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             <input id="search" class="search" type="search" placeholder="搜索赛事、奖金池、Token..." aria-label="搜索赛事、奖金池或 Token 福利">
+            <kbd id="search-kbd" class="search-kbd" aria-hidden="true">/</kbd>
             <button id="search-clear" type="button" class="search-clear" aria-label="清空搜索关键词">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
           </div>
         </div>
       </section>
 
-      <!-- Event Cards Grid -->
-      <section id="grid" class="grid" aria-live="polite" aria-busy="true"></section>
+      <!-- Event Directory Grid -->
+      <section class="directory-band">
+        <div id="grid" class="grid" aria-live="polite" aria-busy="true"></div>
+      </section>
+
+      <!-- Architectural Footer -->
+      <footer class="footer-band">
+        <span>数据源直连《中国免费 Token AI 创业大赛实时数据库》 · Cloud Run + Cloud Scheduler 托管</span>
+        <span class="mono">Geist UI · Vertex AI Live</span>
+      </footer>
     </div>
   </main>
 
@@ -1288,87 +1684,91 @@
   <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" aria-busy="true">
     <div class="loading-card">
       <div class="spinner" aria-hidden="true"></div>
-      <div style="font-size:0.9375rem;font-weight:700;">正在刷新最新赛事数据...</div>
-      <div style="font-size:0.8125rem;color:var(--color-muted-foreground);">同步活动列表、奖金信息与封面中，请稍候</div>
+      <div style="font-size:0.9375rem;font-weight:600;letter-spacing:-0.015em;">正在同步最新赛事数据...</div>
+      <div style="font-size:0.8125rem;color:var(--mute);">拉取 Google Sheets 并巡检活动封面中，请稍候</div>
     </div>
   </div>
 
-  <!-- Detail + AI Chat Modal -->
+  <!-- Detail + Geist AI Chat Dialog -->
   <div id="modal-detail" class="modal-bg" role="dialog" aria-modal="true" aria-labelledby="d-title">
     <div class="modal">
       <div class="modal-head">
         <div>
           <div class="modal-badges">
-            <span id="d-status" class="badge modal-badge-status"></span>
+            <span id="d-status" class="badge"></span>
             <span id="d-barrier" class="badge badge-low"></span>
           </div>
           <h2 id="d-title" class="modal-title"></h2>
           <p id="d-org" class="modal-org"></p>
         </div>
-        <button id="close-detail" type="button" class="btn btn-icon" aria-label="关闭活动详情弹窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        <button id="close-detail" type="button" class="btn-icon" aria-label="关闭活动详情弹窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
       </div>
 
       <div class="modal-body">
-        <div class="detail-grid">
-          <div class="detail-cell full highlight">
+        <div class="detail-matrix">
+          <div class="detail-cell full soft">
             <div class="detail-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-              <span>奖金池与免费 Token 激励</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+              <span>REWARD &amp; TOKEN GRANT / 奖金池与免费额度</span>
             </div>
-            <div id="d-prize" style="font-weight:700;"></div>
-            <div id="d-token" style="font-size:0.8125rem;color:var(--color-muted-foreground);margin-top:4px;"></div>
+            <div id="d-prize" class="detail-primary-text"></div>
+            <div id="d-token" class="detail-sub-text"></div>
           </div>
 
           <div class="detail-cell">
             <div class="detail-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              <span>参与对象</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              <span>ELIGIBILITY / 参与对象</span>
             </div>
-            <div id="d-eligibility" style="font-weight:600;"></div>
+            <div id="d-eligibility" style="font-weight:500;"></div>
           </div>
 
           <div class="detail-cell">
             <div class="detail-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-              <span>时间节点 / 截止日期</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              <span>DEADLINE / 时间节点</span>
             </div>
-            <div id="d-deadline" class="mono" style="font-weight:600;"></div>
+            <div id="d-deadline" class="mono" style="font-weight:500;"></div>
           </div>
 
           <div class="detail-cell full">
             <div class="detail-label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
-              <span>具体参赛信息与操作流程</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/></svg>
+              <span>ENTRY WORKFLOW / 参赛方式与要求</span>
             </div>
-            <div id="d-entry" style="line-height:1.6;"></div>
+            <div id="d-entry" style="line-height:1.65;color:var(--body);"></div>
           </div>
         </div>
 
-        <!-- Embedded AI-Native Chat -->
-        <div class="chat-panel">
+        <!-- Embedded Geist AI Chat -->
+        <div class="chat-section">
           <div class="chat-head">
             <span class="chat-head-title">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-              <span>AI 赛事问答助手（联网查阅活动官网实时解答）</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <span>AI 赛事问答助手</span>
+              <span class="engine-tag">官网实时抓取</span>
             </span>
             <a id="d-link" href="#" target="_blank" rel="noopener noreferrer" class="chat-head-link">
               <span>直达活动官网</span>
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
             </a>
           </div>
+
           <div class="chat-chips" id="chat-chips">
             <button type="button" class="chip">怎么领取免费 Token？</button>
             <button type="button" class="chip">个人无公司可以参加吗？</button>
             <button type="button" class="chip">奖金池和验收要求是什么？</button>
           </div>
+
           <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
           <form id="chat-form" class="chat-form">
-            <input id="chat-input" class="chat-input" type="text" placeholder="针对这个活动提问（如：需要提交什么材料？如何组队？）" aria-label="输入针对当前赛事的提问" required>
-            <button id="chat-send" type="submit" class="btn btn-primary btn-sm">
+            <input id="chat-input" class="chat-input" type="text" placeholder="针对当前赛事提问（如：需要提交什么材料？如何组队？）" aria-label="输入针对当前赛事的提问" required>
+            <button id="chat-send" type="submit" class="btn btn-primary">
               <span>发送</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </form>
         </div>
@@ -1378,7 +1778,7 @@
 
   <!-- Toast -->
   <div id="toast" class="toast" role="status" aria-live="polite">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
     <span id="toast-msg"></span>
   </div>
 
@@ -1390,6 +1790,12 @@
     let activeEvent = null;
     let chatHistory = [];
     let lastFocusedOpener = null;
+
+    const CAT_CODES = {
+      active: 'ACTIVE // GRANT',
+      recurring: 'HUB // RECURRING',
+      opc_quota: 'OPC // QUOTA'
+    };
 
     /* Theme Management */
     function applyTheme(theme) {
@@ -1420,7 +1826,24 @@
     }
 
     function esc(s) {
-      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function getDomain(url) {
+      try {
+        return new URL(url).hostname.replace(/^www\./, '');
+      } catch (_) {
+        return 'official-event';
+      }
+    }
+
+    /* XSS-safe lightweight Markdown formatter for AI replies */
+    function formatAiText(raw) {
+      let html = esc(raw || '');
+      html = html.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      html = html.replace(/(https?:\/\/[^\s<)]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+      return html.replace(/\n/g, '<br>');
     }
 
     function renderSkeletons() {
@@ -1430,10 +1853,10 @@
         <div class="skeleton-card" aria-hidden="true">
           <div class="sk-cover shimmer"></div>
           <div class="sk-body">
-            <div class="sk-line shimmer" style="width:76%;"></div>
-            <div class="sk-line shimmer" style="width:45%;height:11px;"></div>
-            <div class="sk-box shimmer"></div>
-            <div class="sk-box shimmer" style="height:54px;"></div>
+            <div class="sk-line shimmer" style="width:74%;"></div>
+            <div class="sk-line shimmer" style="width:42%;height:10px;"></div>
+            <div class="sk-block shimmer"></div>
+            <div class="sk-block shimmer"></div>
           </div>
         </div>
       `).join('');
@@ -1468,64 +1891,64 @@
         grid.innerHTML = `
           <div class="empty-state">
             <div class="empty-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </div>
-            <div style="font-size:1rem;font-weight:700;">没有找到匹配的赛事或活动</div>
-            <div style="font-size:0.875rem;color:var(--color-muted-foreground);">可以尝试更换搜索关键词，或重置当前的分类与门槛筛选。</div>
-            <button type="button" id="btn-reset-filters" class="btn btn-secondary btn-sm" style="margin-top:4px;">重置全部筛选</button>
+            <div class="empty-title">没有找到匹配的赛事或活动</div>
+            <div class="empty-desc">可以尝试更换搜索关键词，或重置当前的分类与门槛筛选条件。</div>
+            <button type="button" id="btn-reset-filters" class="btn btn-secondary" style="margin-top:6px;">重置全部筛选</button>
           </div>
         `;
         return;
       }
 
       grid.innerHTML = list.map(e => {
+        const domain = esc(getDomain(e.url));
+        const catCode = esc(CAT_CODES[e.category] || 'EVENT // RADAR');
         const imgTag = e.imageUrl
-          ? `<img src="${esc(e.imageUrl)}" alt="${esc(e.title)}" loading="lazy" decoding="async" onerror="this.style.display='none'">`
+          ? `<img src="${esc(e.imageUrl)}" alt="${esc(e.title)}" loading="lazy" decoding="async" onload="this.classList.add('loaded');this.parentElement.classList.add('has-photo')" onerror="this.remove()">`
           : '';
         const isLow = e.barrier === 'low';
         return `
           <article class="card">
             <div>
-              <div class="card-cover cat-${esc(e.category)}">
+              <div class="card-media">
+                <div class="media-blueprint">
+                  <span class="media-domain">${domain}</span>
+                  <span class="media-cat-code">${catCode}</span>
+                </div>
                 ${imgTag}
-                <div class="cover-overlay"></div>
+                <div class="media-scrim"></div>
                 <div class="cover-badges">
-                  <span class="badge">${esc(e.status)}</span>
+                  <span class="badge"><span class="badge-status-dot" aria-hidden="true"></span>${esc(e.status)}</span>
                   <span class="badge ${isLow ? 'badge-low' : 'badge-med'}">${isLow ? '极低门槛' : '中低门槛'}</span>
                 </div>
               </div>
-              <div class="card-content">
+
+              <div class="card-body">
                 <div>
                   <h2 class="card-title">${esc(e.title)}</h2>
                   <div class="card-org">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
                     <span>${esc(e.organizer)}</span>
                   </div>
                 </div>
 
-                <div class="info-box box-prize">
-                  <div class="box-title">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                    <span>奖金池 &amp; Token 激励</span>
-                  </div>
-                  <div class="clamp-3">${esc(e.prizePool || e.tokenReward)}</div>
+                <div class="spec-row">
+                  <div class="spec-key">REWARD · 奖金池与 Token 激励</div>
+                  <div class="spec-val-strong clamp-2">${esc(e.prizePool || e.tokenReward)}</div>
                 </div>
 
-                <div class="info-box box-entry">
-                  <div class="box-title">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                    <span>具体参赛信息</span>
-                  </div>
-                  <div class="clamp-3">${esc(e.entryInfo || e.summary)}</div>
+                <div class="spec-row">
+                  <div class="spec-key">ENTRY · 参赛方式与摘要</div>
+                  <div class="spec-val-body clamp-3">${esc(e.entryInfo || e.summary)}</div>
                 </div>
 
-                <div class="meta">
+                <div class="card-meta">
                   <span class="meta-item">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                     <span>${esc(e.eligibility)}</span>
                   </span>
                   <span class="meta-item mono">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
                     <span>${esc(e.deadline)}</span>
                   </span>
                 </div>
@@ -1533,13 +1956,13 @@
             </div>
 
             <div class="card-foot">
-              <button type="button" class="btn btn-ai btn-sm" data-detail="${esc(e.id)}">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              <button type="button" class="btn btn-primary" data-detail="${esc(e.id)}">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
                 <span>详情 / 问 AI</span>
               </button>
-              <a class="btn btn-secondary btn-sm" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-secondary" href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">
                 <span>直达官网</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
               </a>
             </div>
           </article>
@@ -1555,7 +1978,7 @@
         events = data.events || [];
         document.getElementById('updated-at').textContent = data.updatedAt || '刚刚';
         render();
-      } catch (err) {
+      } catch (_) {
         document.getElementById('updated-at').textContent = '加载失败';
         showToast('加载赛事列表失败，请稍后重试');
       }
@@ -1583,7 +2006,7 @@
       document.getElementById('d-link').href = activeEvent.url;
 
       const box = document.getElementById('chat-messages');
-      box.innerHTML = '<div class="msg msg-ai">你好！我会自动访问该活动的官方页面并结合最新赛事细则为你解答。你可以点击上方快捷问题，或直接在下方输入提问。</div>';
+      box.innerHTML = '<div class="msg msg-ai">你好！我会自动实时读取该活动的官方页面并结合赛事细则为你解答。可点击上方快捷提问，或在下方直接输入。</div>';
 
       const modalBg = document.getElementById('modal-detail');
       modalBg.classList.add('show');
@@ -1603,24 +2026,32 @@
 
     document.addEventListener('keydown', e => {
       const modalBg = document.getElementById('modal-detail');
-      if (!modalBg.classList.contains('show')) return;
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        closeDetail();
+      if (modalBg.classList.contains('show')) {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeDetail();
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusables = modalBg.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])');
+          if (!focusables.length) return;
+          const first = focusables[0];
+          const last = focusables[focusables.length - 1];
+          if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+          } else if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+          }
+        }
         return;
       }
-      if (e.key === 'Tab') {
-        const focusables = modalBg.querySelectorAll('a[href], button:not([disabled]), input:not([disabled])');
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
+
+      /* Quick "/" shortcut to focus search bar (Vercel Developer UX) */
+      if (e.key === '/' && document.activeElement && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) {
+        e.preventDefault();
+        document.getElementById('search').focus();
       }
     });
 
@@ -1637,7 +2068,7 @@
 
       const loadingDiv = document.createElement('div');
       loadingDiv.className = 'msg msg-ai';
-      loadingDiv.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span><span style="color:var(--color-muted-foreground);font-size:0.8125rem;">正在查阅活动官网信息并生成回答...</span></div>';
+      loadingDiv.innerHTML = '<div style="display:flex;align-items:center;gap:10px;"><span class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></span><span style="color:var(--mute);font-size:0.8125rem;">正在检索活动官网正文并生成回答...</span></div>';
       box.appendChild(loadingDiv);
       box.scrollTop = box.scrollHeight;
 
@@ -1652,9 +2083,9 @@
         });
         const data = await res.json();
         const answer = data.answer || data.error || '暂时无法获取回答，请稍后再试。';
-        loadingDiv.textContent = answer;
+        loadingDiv.innerHTML = formatAiText(answer);
         chatHistory.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
-      } catch (err) {
+      } catch (_) {
         loadingDiv.textContent = '请求失败，请检查网络连接后重试。';
       } finally {
         sendBtn.disabled = false;
@@ -1685,17 +2116,24 @@
 
     const searchInput = document.getElementById('search');
     const searchClear = document.getElementById('search-clear');
+    const searchKbd = document.getElementById('search-kbd');
+
+    function syncSearchChrome() {
+      const hasVal = query.length > 0;
+      searchClear.classList.toggle('show', hasVal);
+      searchKbd.classList.toggle('hide', hasVal);
+    }
 
     searchInput.addEventListener('input', e => {
       query = e.target.value;
-      searchClear.classList.toggle('show', query.length > 0);
+      syncSearchChrome();
       render();
     });
 
     searchClear.addEventListener('click', () => {
       query = '';
       searchInput.value = '';
-      searchClear.classList.remove('show');
+      syncSearchChrome();
       searchInput.focus();
       render();
     });
@@ -1707,7 +2145,7 @@
         onlyLowBarrier = false;
         query = '';
         searchInput.value = '';
-        searchClear.classList.remove('show');
+        syncSearchChrome();
         document.getElementById('btn-low-only').setAttribute('aria-pressed', 'false');
         document.querySelectorAll('.tab').forEach(b => {
           const isAll = b.dataset.cat === 'all';
@@ -1750,7 +2188,7 @@
         const total = data.totalCount || events.length;
         const added = data.addedCount || 0;
         showToast(added > 0 ? `已更新 ${total} 条数据（含新增 ${added} 条）` : `已更新 ${total} 条数据`);
-      } catch (err) {
+      } catch (_) {
         showToast('刷新失败，请稍后重试');
       } finally {
         overlay.classList.remove('show');

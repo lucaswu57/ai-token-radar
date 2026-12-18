@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import tempfile
 import time
 from urllib.parse import urljoin
 from datetime import datetime, timezone, timedelta
@@ -23,7 +24,7 @@ GOOGLE_CLOUD_LOCATION = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
 USE_VERTEX_AI = os.environ.get("GOOGLE_GENAI_USE_ENTERPRISE", "true").lower() not in ("0", "false", "no")
 GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
 _DETECTED_GCP_PROJECT = None
-CACHE_PATH = "/tmp/ai_token_events_v2_cache.json"
+CACHE_PATH = os.path.join(tempfile.gettempdir(), "ai_token_events_v2_cache.json")
 PAGE_TEXT_CACHE = {}  # url -> (timestamp, clean_text)
 TZ_CN = timezone(timedelta(hours=8))
 

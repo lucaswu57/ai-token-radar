@@ -1,41 +1,53 @@
-/* Design Tokens - Auto-generated */
-/* Do not edit directly - modify tokens.json instead */
+/* Design Tokens — Vercel Geist System (from DESIGN.md) */
 
-/* === PRIMITIVES === */
 :root {
+  --color-primary: #171717;
+  --color-on-primary: #ffffff;
+  --color-ink: #171717;
+  --color-body: #4d4d4d;
+  --color-mute: #666666;
+  --color-hairline: #ebebeb;
+  --color-hairline-strong: #a1a1a1;
+  --color-canvas: #ffffff;
+  --color-canvas-soft: #fafafa;
+  --color-canvas-soft-2: #f5f5f5;
+  --color-link: #0070f3;
+  --color-link-deep: #0761d1;
+  --color-link-bg-soft: #d3e5ff;
+  --color-error: #ee0000;
+  --color-warning: #f5a623;
+  --color-warning-soft: #ffefcf;
+  --color-warning-deep: #ab570a;
+  --color-violet: #7928ca;
+  --color-cyan: #50e3c2;
+  --color-highlight-pink: #ff0080;
 
-}
+  --gradient-develop-start: #007cf0;
+  --gradient-develop-end: #00dfd8;
+  --gradient-preview-start: #7928ca;
+  --gradient-preview-end: #ff0080;
+  --gradient-ship-start: #ff4d4d;
+  --gradient-ship-end: #f9cb28;
 
-/* === SEMANTIC === */
-:root {
-  --color-primary: #7C3AED;
-  --color-on-primary: #FFFFFF;
-  --color-secondary: #A78BFA;
-  --color-on-secondary: #0F172A;
-  --color-accent: #0891B2;
-  --color-on-accent: #000000;
-  --color-background: #FAF5FF;
-  --color-foreground: #1E1B4B;
-  --color-card: #FFFFFF;
-  --color-card-foreground: #1E1B4B;
-  --color-muted: #ECEEF9;
-  --color-muted-foreground: #475569;
-  --color-border: #DDD6FE;
-  --color-destructive: #DC2626;
-  --color-on-destructive: #FFFFFF;
-  --color-ring: #7C3AED;
-  --font-heading: "Noto Sans SC", sans-serif;
-  --font-body: "Noto Sans SC", sans-serif;
-  --space-xs: 4px;
-  --space-sm: 8px;
+  --font-sans: "Geist", "Inter", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill-sm: 64px;
+  --radius-pill: 100px;
+  --radius-full: 9999px;
+
+  --space-xxs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --space-2xl: 48px;
-  --space-3xl: 64px;
-}
-
-/* === COMPONENTS === */
-:root {
-
+  --space-2xl: 40px;
+  --space-3xl: 48px;
+  --space-4xl: 64px;
 }
