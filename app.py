@@ -7,6 +7,9 @@ import time
 from urllib.parse import urljoin
 from datetime import datetime, timezone, timedelta
 from flask import Flask, jsonify, render_template, request
+import google.auth
+from google import genai
+from google.genai import types
 import requests
 from bs4 import BeautifulSoup
 
@@ -15,7 +18,11 @@ app = Flask(__name__)
 SHEET_ID = os.environ.get("SHEET_ID", "1q-wmqatml6SuGOvxeb6uFxS5W43yRE6j38ufQsU2xvw")
 CRON_SECRET = os.environ.get("CRON_SECRET", "")
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "")
-GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+GOOGLE_CLOUD_PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "")
+GOOGLE_CLOUD_LOCATION = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
+USE_VERTEX_AI = os.environ.get("GOOGLE_GENAI_USE_ENTERPRISE", "true").lower() not in ("0", "false", "no")
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-4-hydrogen")
+_DETECTED_GCP_PROJECT = None
 CACHE_PATH = "/tmp/ai_token_events_v2_cache.json"
 PAGE_TEXT_CACHE = {}  # url -> (timestamp, clean_text)
 TZ_CN = timezone(timedelta(hours=8))
@@ -453,8 +460,43 @@ def perform_refresh():
     return state
 
 
+def resolve_gcp_project():
+    """自动识别当前运行环境的 GCP Project ID（支持环境变量与 Cloud Run 元数据服务 / ADC）。"""
+    global _DETECTED_GCP_PROJECT
+    if GOOGLE_CLOUD_PROJECT:
+        return GOOGLE_CLOUD_PROJECT
+    if _DETECTED_GCP_PROJECT is not None:
+        return _DETECTED_GCP_PROJECT
+    try:
+        _, project_id = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+        _DETECTED_GCP_PROJECT = project_id or ""
+    except Exception:
+        _DETECTED_GCP_PROJECT = ""
+    return _DETECTED_GCP_PROJECT
+
+
+def build_genai_client():
+    """优先使用 Google Cloud 原生 ADC（Vertex AI / Gemini platform，直接抵扣 GCP 赠金且免 API Key），其次回退至 GEMINI_API_KEY。"""
+    project_id = resolve_gcp_project()
+    if USE_VERTEX_AI and project_id:
+        os.environ["GOOGLE_CLOUD_PROJECT"] = project_id
+        os.environ["GOOGLE_CLOUD_LOCATION"] = GOOGLE_CLOUD_LOCATION
+        os.environ["GOOGLE_GENAI_USE_ENTERPRISE"] = "true"
+        # google-genai SDK 要求 enterprise ADC 模式与 API Key 互斥
+        os.environ.pop("GEMINI_API_KEY", None)
+        os.environ.pop("GOOGLE_API_KEY", None)
+        return genai.Client()
+    if GEMINI_API_KEY:
+        return genai.Client(api_key=GEMINI_API_KEY)
+    return None
+
+
 def call_gemini_answer(ev, page_text, question, history):
-    """使用 Google AI Studio 免费层 Gemini API 基于抓取的活动页面正文作答。"""
+    """使用 Google Gen AI SDK（Vertex AI / Gemini platform 原生 ADC）基于抓取的活动页面正文作答。"""
+    client = build_genai_client()
+    if client is None:
+        return None, False
+
     system_prompt = (
         "你是专业的中国 AI 创业大赛与黑客松顾问。请严格基于下方提供的活动结构化信息与实时抓取的官网正文，"
         "用简洁、清晰、实用的中文回答用户关于该活动的提问（重点关注免费 Token 领取方式、奖金池激励、参赛门槛、提交物要求和截止时间）。"
@@ -473,28 +515,39 @@ def call_gemini_answer(ev, page_text, question, history):
         f"【实时无头抓取的官网正文摘录】\n{page_text or '（官网为动态页面或暂不可直接抓取，请结合上方已核验结构化信息回答）'}"
     )
 
-    contents = [{"role": "user", "parts": [{"text": system_prompt + "\n\n" + context_block}]}]
-    contents.append({"role": "model", "parts": [{"text": "好的，我已阅读该活动的完整资料和官网正文，请提问。"}]})
+    contents = [
+        types.UserContent(parts=[types.Part.from_text(text=context_block)]),
+        types.ModelContent(parts=[types.Part.from_text(text="好的，我已阅读该活动的完整资料和官网正文，请提问。")]),
+    ]
     for turn in (history or [])[-6:]:
-        role = "model" if turn.get("role") == "assistant" else "user"
         txt = (turn.get("content") or "").strip()
-        if txt:
-            contents.append({"role": role, "parts": [{"text": txt}]})
-    contents.append({"role": "user", "parts": [{"text": question}]})
+        if not txt:
+            continue
+        if turn.get("role") == "assistant":
+            contents.append(types.ModelContent(parts=[types.Part.from_text(text=txt)]))
+        else:
+            contents.append(types.UserContent(parts=[types.Part.from_text(text=txt)]))
+    contents.append(types.UserContent(parts=[types.Part.from_text(text=question)]))
 
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}"
-    resp = requests.post(
-        endpoint,
-        json={"contents": contents, "generationConfig": {"temperature": 0.3, "maxOutputTokens": 700}},
-        timeout=20,
-    )
-    if resp.status_code == 200:
-        data = resp.json()
-        candidates = data.get("candidates") or []
-        if candidates:
-            parts = candidates[0].get("content", {}).get("parts", [])
-            if parts and parts[0].get("text"):
-                return parts[0]["text"].strip(), True
+    candidate_models = [GEMINI_MODEL]
+    if "gemini-3.5-flash-lite" not in candidate_models:
+        candidate_models.append("gemini-3.5-flash-lite")
+
+    for model_name in candidate_models:
+        try:
+            resp = client.models.generate_content(
+                model=model_name,
+                contents=contents,
+                config=types.GenerateContentConfig(
+                    system_instruction=system_prompt,
+                    temperature=0.3,
+                    max_output_tokens=700,
+                ),
+            )
+            if resp and resp.text:
+                return resp.text.strip(), True
+        except Exception as exc:
+            app.logger.warning("Gemini model %s call failed: %s", model_name, exc)
     return None, False
 
 
@@ -533,7 +586,7 @@ def fallback_local_answer(ev, page_text, question):
         if matched_snippet:
             lines.append(f"\n**官网实时原文参考**：……{matched_snippet}……")
 
-    lines.append("\n（提示：当前为内置快速解析模式；在 Cloud Run 环境变量中配置免费的 Google AI Studio `GEMINI_API_KEY` 即可启用完整 Gemini 深度对话。）")
+    lines.append("\n（提示：当前为内置快速解析模式；启用项目 `aiplatform.googleapis.com` 服务并授予运行服务账号 `roles/aiplatform.user` 即可启用完整 Gemini 深度对话。）")
     return "\n".join(lines)
 
 
@@ -578,11 +631,11 @@ def api_chat():
     page_text = fetch_page_text(ev.get("url", ""))
     answer = None
     used_gemini = False
-    if GEMINI_API_KEY:
-        try:
-            answer, used_gemini = call_gemini_answer(ev, page_text, question, history)
-        except Exception:
-            answer = None
+    try:
+        answer, used_gemini = call_gemini_answer(ev, page_text, question, history)
+    except Exception as exc:
+        app.logger.warning("api_chat Gemini invocation failed: %s", exc)
+        answer = None
 
     if not answer:
         answer = fallback_local_answer(ev, page_text, question)
